@@ -1,0 +1,5 @@
+export const mockProducts = [
+  { id: 1, name: 'لابتوب HP', description: 'لابتوب ممتاز للبرمجة والتصميم، رام 16 جيجا ومعالج i7، شاشة FHD، البطارية بتعملك اليوم كله. مثالي للمبرمجين والمصممين.', price: 25000, image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80', quantity: 15, categoryName: 'إلكترونيات' },
+  { id: 2, name: 'قميص قطني', description: 'قميص مريح جداً للاستخدام اليومي، مصنوع من أجود أنواع القطن 100%، يسمح للجلد بالتنفس، متوفر بألوان متعددة.', price: 350, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80', quantity: 50, categoryName: 'ملابس رجالي' },
+  { id: 3, name: 'كتاب React', description: 'تعلم الريأكت من الصفر للإحتراف، الكتاب دي مش بس نظري، دي مشاريع عملية هتخليك تبني تطبيقات حقيقية بنفسك.', price: 150, image: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500&q=80', quantity: 100, categoryName: 'كتب' },
+];

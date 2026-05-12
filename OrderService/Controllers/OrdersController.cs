@@ -9,7 +9,7 @@ namespace OrderService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize] // 1. رجعنا الحماية العامة عشان كل الـ Endpoints تطلب Token
     public class OrdersController : ControllerBase
     {
         private readonly IOrderServices _service;
@@ -23,7 +23,7 @@ namespace OrderService.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin")] //
+        [Authorize(Roles = "Admin")] 
         public async Task<IActionResult> GetAll()
         {
             var orders = await _service.GetAll();
@@ -31,10 +31,11 @@ namespace OrderService.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Customer")]
+        [Authorize] // 2. أي حد مسجل دخول يقدر يعمل أوردر (شلنا Roles = "Customer")
         public async Task<IActionResult> Create(CreateOrderDto items)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            // 3. بنجيب الـ ID من الـ Token، ولو مفيش Token يرجع Unauthorized
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value; 
 
             if (userId == null)
                 return Unauthorized();

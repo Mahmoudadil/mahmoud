@@ -36,7 +36,7 @@ namespace ProductService.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([FromForm] UpSertProductDto product)
         {
             if (!ModelState.IsValid)
@@ -50,7 +50,7 @@ namespace ProductService.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize(Roles = "Admin")]
+         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, [FromForm] UpSertProductDto product)
         {
             if (!ModelState.IsValid)
@@ -65,7 +65,7 @@ namespace ProductService.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _productServices.Delete(id);
@@ -77,7 +77,7 @@ namespace ProductService.Controllers
         }
 
         [HttpPatch("{id}/quantity")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")] 
         public async Task<IActionResult> ReduceQuantity(int id, [FromQuery] int quantity)
         {
             var result = await _productServices.ReduceQuantity(id, quantity);
